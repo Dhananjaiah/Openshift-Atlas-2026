@@ -1,0 +1,59 @@
+# ResourceQuota and LimitRange Templates
+
+# Project ResourceQuota - Small Team
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: small-team-quota
+spec:
+  hard:
+    requests.cpu: "4"
+    requests.memory: 8Gi
+    limits.cpu: "8"
+    limits.memory: 16Gi
+    pods: "20"
+    services: "10"
+    persistentvolumeclaims: "5"
+    requests.storage: 20Gi
+---
+# Project ResourceQuota - Medium Team
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: medium-team-quota
+spec:
+  hard:
+    requests.cpu: "16"
+    requests.memory: 32Gi
+    limits.cpu: "32"
+    limits.memory: 64Gi
+    pods: "50"
+    services: "20"
+    persistentvolumeclaims: "10"
+    requests.storage: 100Gi
+---
+# LimitRange - T-Shirt Sizes
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: default-limits
+spec:
+  limits:
+    - type: Container
+      default:           # Default limits (Medium)
+        cpu: 500m
+        memory: 512Mi
+      defaultRequest:    # Default requests (Medium)
+        cpu: 200m
+        memory: 256Mi
+      min:               # Small minimum
+        cpu: 50m
+        memory: 64Mi
+      max:               # Large maximum
+        cpu: 4
+        memory: 8Gi
+    - type: PersistentVolumeClaim
+      min:
+        storage: 1Gi
+      max:
+        storage: 50Gi
